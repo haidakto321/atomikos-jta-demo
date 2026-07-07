@@ -1,4 +1,4 @@
-package com.example.demo.dao.db2;
+package com.example.demo.db2;
 
 import java.time.LocalDateTime;
 
@@ -7,28 +7,35 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
-@Entity(name = "audit_log")
+@Entity
+@Table(name = "audit_log")
 public class AuditLog {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="audit_id")
+    @Column(name = "audit_id")
     private Long auditId;
 
-    @Column(name="table_name")
+    @Column(name = "table_name")
     private String tableName = "users";
 
-    @Column(name="record_id")
+    @Column(name = "record_id")
     private String recordId;
 
-    @Column(name="operation_type")
+    @Column(name = "operation_type")
     private String operationType = "Create";
 
-    @Column(name="changed_by")
+    @Column(name = "changed_by")
     private String changedBy = "1";
 
-    @Column(name="changed_at")
+    @Column(name = "changed_at")
     private LocalDateTime changedAt = LocalDateTime.now();
+
+    protected AuditLog() {
+        // required by JPA
+    }
 
     public AuditLog(String recordId) {
         this.recordId = recordId;
